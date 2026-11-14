@@ -1,0 +1,46 @@
+{
+  "name": "@shinnkura/donezo-mcp",
+  "version": "4.0.1",
+  "mcpName": "io.github.shinnkura/donezo-mcp",
+  "description": "MCP server exposing Donezo tasks and memos to Claude Code (list_notebooks, list_tasks, get_task, create_notebook, create_task, update_task, update_task_status, add_comment, ask_question, list_memos, get_memo, create_memo, update_memo)",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "donezo-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "server.json"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shinnkura/donezo-mcp"
+  },
+  "homepage": "https://donezo.shinnkura.com/claude",
+  "bugs": {
+    "url": "https://github.com/shinnkura/donezo-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@supabase/supabase-js": "^2.84.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

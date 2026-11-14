@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shinnkura/donezo-mcp",
+  "title": "Donezo",
+  "description": "Let Claude Code read and write your Donezo tasks, comments and memos. No delete tools; RLS-scoped.",
+  "repository": {
+    "url": "https://github.com/shinnkura/donezo-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://donezo.shinnkura.com/claude",
+  "version": "4.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@shinnkura/donezo-mcp",
+      "version": "4.0.1",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DONEZO_TOKEN",
+          "description": "Setup token issued from Donezo Settings (valid 1 hour; exchanged for long-lived credentials on first launch)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "DONEZO_SUPABASE_URL",
+          "description": "Donezo Supabase project URL (shown in Donezo Settings)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "DONEZO_SUPABASE_ANON_KEY",
+          "description": "Donezo Supabase anon key (shown in Donezo Settings)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
