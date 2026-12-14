@@ -25,10 +25,6 @@ describe('buildServer', () => {
       'update_task_status',
       'add_comment',
       'ask_question',
-      'list_memos',
-      'get_memo',
-      'create_memo',
-      'update_memo',
     ]);
     expect(server).toBeDefined();
   });

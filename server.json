@@ -2,19 +2,19 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shinnkura/donezo-mcp",
   "title": "Donezo",
-  "description": "Let Claude Code read and write your Donezo tasks, comments and memos. No delete tools; RLS-scoped.",
+  "description": "Let Claude Code read and write your Donezo tasks and comments. No delete tools; RLS-scoped.",
   "repository": {
     "url": "https://github.com/shinnkura/donezo-mcp",
     "source": "github"
   },
   "websiteUrl": "https://donezo.shinnkura.com/claude",
-  "version": "4.0.1",
+  "version": "5.0.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@shinnkura/donezo-mcp",
-      "version": "4.0.1",
+      "version": "5.0.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

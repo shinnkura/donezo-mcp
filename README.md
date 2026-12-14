@@ -3,12 +3,12 @@
 **Let Claude Code read and write your tasks.**
 
 [Donezo](https://donezo.shinnkura.com) is a memo-style task manager. This MCP
-server exposes your Donezo notebooks, tasks and memos to Claude Code, so you
+server exposes your Donezo notebooks and tasks to Claude Code, so you
 can say "show me today's tasks", let Claude work through one, have it post
 progress as comments, and stop at *review* for you to check — without your
 requests and results scattering across terminal sessions.
 
-- 13 tools: list / read / create / update tasks, comments, questions, memos
+- 9 tools: list / read / create / update tasks, comments, questions
 - No delete tools. Writes are scoped by Supabase Row Level Security
 - One-time setup token; long-lived credentials are stored locally and refreshed automatically
 - Works with other MCP clients too — see [Other clients](#other-clients-chatgpt--codex-cli--gemini-cli--cursor)
@@ -142,7 +142,7 @@ instead of replacing the file.
 
 - "List my Donezo tasks scheduled for today and pick the one you'd start with."
 - "Take the task 'Add dark mode to settings' from the *app* notebook: read its notes, implement it on a branch, comment the PR URL, and move it to review."
-- "Write a memo in the *research* notebook summarizing what you found about the flaky test."
+- "Add a task to the *research* notebook with what you found about the flaky test in its notes."
 
 ## Tools
 
@@ -157,10 +157,6 @@ instead of replacing the file.
 | `update_task_status` | Set status: `backlog` / `not-started` / `in-progress` / `review` / `completed` | Convention: stop at `review`; a human marks `completed` |
 | `add_comment` | Append a comment (task-note) to a task | Does **not** change status |
 | `ask_question` | Leave a question as a comment, set the task to `review`, and end the session | The user answers in Donezo and sets the task back to `in-progress` to resume |
-| `list_memos` | List memos: id, title, `notebookId`, `updatedAt`; filters `notebookId` (`"none"` = unlinked), `query`, `limit` | |
-| `get_memo` | Get a memo's full Markdown content and metadata | |
-| `create_memo` | Create a memo; the first non-empty line becomes the title; optional `notebookId` | |
-| `update_memo` | Update a memo's content (title re-derived) and/or notebook link (`null` to unlink) | Saved immediately; not affected by the app's sync |
 
 ## Authentication
 
@@ -190,15 +186,14 @@ tokens.
 
 ## Safety
 
-- **No delete tools.** Task, notebook and memo deletion is intentionally not
+- **No delete tools.** Task and notebook deletion is intentionally not
   exposed.
 - **RLS-scoped writes.** Every call runs as the authenticated user; Supabase
   Row Level Security limits reads and writes to that user's own data.
 - **`update_task` caveat.** If the target task is currently open and being
   edited in the Donezo app, an external update may be overwritten by the
   app's next sync. Prefer `add_comment` for tasks the user is working on.
-  Insert-only tools (`create_task`, `create_notebook`) and memo tools are
-  always safe.
+  Insert-only tools (`create_task`, `create_notebook`) are always safe.
 - **Stop at `review`.** The server's instructions tell Claude not to set
   `completed` on its own.
 

@@ -10,10 +10,6 @@ import { updateTaskInput, handleUpdateTask } from "./update-task.js";
 import { updateTaskStatusInput, handleUpdateTaskStatus } from "./update-task-status.js";
 import { addCommentInput, handleAddComment } from "./add-comment.js";
 import { askQuestionInput, handleAskQuestion } from "./ask-question.js";
-import { listMemosInput, handleListMemos } from "./list-memos.js";
-import { getMemoInput, handleGetMemo } from "./get-memo.js";
-import { createMemoInput, handleCreateMemo } from "./create-memo.js";
-import { updateMemoInput, handleUpdateMemo } from "./update-memo.js";
 
 export interface SharedDeps {
   supabase: SupabaseClient;
@@ -102,37 +98,6 @@ export const toolRegistry: ToolDef[] = [
       "setting the task back to 'in-progress'.",
     schema: askQuestionInput.shape,
     handler: (deps, args) => handleAskQuestion(deps, args),
-  },
-  {
-    name: "list_memos",
-    description:
-      "List the user's memos (Memos page): id, title, linked notebookId, updatedAt. " +
-      "Filters: notebookId ('none' for unlinked memos), query (title+content substring), limit (default 50).",
-    schema: listMemosInput.shape,
-    handler: (deps, args) => handleListMemos(deps, args),
-  },
-  {
-    name: "get_memo",
-    description: "Get a memo's full Markdown content and metadata by id.",
-    schema: getMemoInput.shape,
-    handler: (deps, args) => handleGetMemo(deps, args),
-  },
-  {
-    name: "create_memo",
-    description:
-      "Create a memo (Memos page). The first non-empty line of content becomes the title. " +
-      "Optionally link it to a notebook via notebookId.",
-    schema: createMemoInput.shape,
-    handler: (deps, args) => handleCreateMemo(deps, args),
-  },
-  {
-    name: "update_memo",
-    description:
-      "Update a memo's content (title is re-derived from the first line) and/or its notebook link " +
-      "(notebookId: null to unlink). Memos are saved immediately and are not affected by the app's sync, " +
-      "so external edits are safe.",
-    schema: updateMemoInput.shape,
-    handler: (deps, args) => handleUpdateMemo(deps, args),
   },
 ];
 

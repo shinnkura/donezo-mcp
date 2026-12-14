@@ -1,8 +1,8 @@
 {
   "name": "@shinnkura/donezo-mcp",
-  "version": "4.0.1",
+  "version": "5.0.0",
   "mcpName": "io.github.shinnkura/donezo-mcp",
-  "description": "MCP server exposing Donezo tasks and memos to Claude Code (list_notebooks, list_tasks, get_task, create_notebook, create_task, update_task, update_task_status, add_comment, ask_question, list_memos, get_memo, create_memo, update_memo)",
+  "description": "MCP server exposing Donezo tasks to Claude Code (list_notebooks, list_tasks, get_task, create_notebook, create_task, update_task, update_task_status, add_comment, ask_question)",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
